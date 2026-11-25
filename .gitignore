@@ -1,9 +1,14 @@
 node_modules/
 dist/
 build/
+.forge/
 .env
 .env.*
 *.log
+*.tsbuildinfo
 .DS_Store
 coverage/
 static/*/build/
+static/*/dist/
+RESUME.md
+**/RESUME.md
