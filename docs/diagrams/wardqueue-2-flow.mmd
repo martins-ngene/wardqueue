@@ -1,0 +1,29 @@
+sequenceDiagram
+  autonumber
+  participant A as AI agent (Claude Code)
+  participant M as Atlassian MCP
+  participant W as Wardqueue action
+  participant C as Context (Jira, TWG, JSM)
+  participant S as Store
+  participant H as Approver (Jira UI)
+  participant X as Execution engine
+  A->>M: request_action(merge PR #42 to main, reason)
+  M->>W: invoke action as connecting user
+  W->>C: fetch issue, open incidents, owner team, freeze window
+  C-->>W: context signals
+  W->>W: score risk = 78 (HIGH): active P1 incident, prod branch
+  W->>S: save request WQ-17 (pending) + signals
+  W->>H: notify owner (mention on issue + queue badge)
+  W-->>A: {status: pending, id: WQ-17, retryAfter: 60s}
+  loop every 60s
+    A->>M: get_request_status(WQ-17)
+    M->>W: invoke
+    W-->>A: pending
+  end
+  H->>S: approve WQ-17 with note
+  S->>X: execute approved action
+  X->>X: idempotency check
+  X-->>S: executed, merge commit abc123
+  A->>M: get_request_status(WQ-17)
+  W-->>A: {status: executed, result}
+  Note over S: Every step appended to audit log

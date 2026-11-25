@@ -1,0 +1,13 @@
+flowchart LR
+  M0["M0 Setup + spikes<br/>ALL"] --> M1["M1 MCP tools + store + scoring<br/>Backend"]
+  M0 --> M2D["M2a Screens designed<br/>Design"]
+  M1 --> DC{{"Data contract frozen"}}
+  DC --> M2["M2b Queue + Panel UI<br/>Frontend"]
+  M2D --> M2
+  M1 --> M3["M3 End-to-end:<br/>agent → queue → approve → execute"]
+  M2 --> M3
+  M3 --> M4["M4 Bonus + depth:<br/>routing, Ward agent, enforcement, admin"]
+  M4 --> M5["M5 Polish, QA,<br/>install link on fresh site"]
+  M5 --> M6["M6 Video + landing +<br/>Devpost submit"]
+  style M3 fill:#DCFFF1,stroke:#1F845A
+  style M6 fill:#FFF7D6,stroke:#B38600

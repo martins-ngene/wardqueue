@@ -1,0 +1,14 @@
+flowchart TB
+  NAV["Jira sidebar / Apps menu"] --> Q["S1 Approval Queue<br/>jira:globalPage<br/>pending · mine · all · filters · SLA timers"]
+  Q --> D["S2 Request Detail drawer<br/>risk breakdown · evidence links · payload diff<br/>Approve / Deny / Ask agent"]
+  ISS["Jira issue view"] --> P["S3 Issue Panel<br/>agent requests on this issue · inline approve"]
+  P --> D
+  ADM["Jira admin / Apps"] --> POL["S4 Policies<br/>rules table · templates · test a request"]
+  ADM --> FR["S5 Freeze Windows<br/>calendar · recurring windows"]
+  ADM --> SET["S8 Setup & Connect<br/>MCP URL · client snippets · health check"]
+  Q --> AUD["S6 Audit Log<br/>timeline · filters · CSV export"]
+  Q --> AGD["S7 Agent Directory<br/>agents · sponsors · approval rate · revoke"]
+  ROVO["Rovo chat"] --> WARD["Ward agent<br/>what's pending? why blocked? approve WQ-17"]
+  WARD -.-> D
+  classDef core fill:#0C66E4,color:#fff,stroke:#0C66E4
+  class Q,D,P core
