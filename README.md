@@ -30,7 +30,6 @@ Atlassian Forge app for [Codegeist 2026](https://codegeist2026.devpost.com/).
 | [design-spec.md](docs/design-spec.md) | Tokens, components, states (Designer) |
 | [risk-model.md](docs/risk-model.md) | Spec |
 | [checklists.md](docs/checklists.md) | Build, security, QA, Devpost checklists |
-| [demo-script.md](docs/demo-script.md) | Video script |
 | [diagrams/](docs/diagrams) | PNGs + Mermaid sources |
 
 ## Status
