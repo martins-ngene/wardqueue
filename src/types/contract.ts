@@ -213,7 +213,7 @@ export interface McpActionFailure {
   };
 }
 
-export type McpActionEnvelope<T extends Record<string, unknown>> =
+export type McpActionEnvelope<T extends object> =
   | ({ ok: true } & T)
   | McpActionFailure;
 
