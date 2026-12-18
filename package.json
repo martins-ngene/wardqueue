@@ -1,0 +1,31 @@
+{
+  "name": "wardqueue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wardqueue: Context-aware approval gate for AI agents on Atlassian Forge",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "review:gates": "tsx scripts/review-gates.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts",
+    "verify": "npm run typecheck && npm test && npm run review:gates"
+  },
+  "dependencies": {
+    "@forge/api": "^5.1.0",
+    "@forge/kvs": "^1.2.0",
+    "@forge/resolver": "^1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
