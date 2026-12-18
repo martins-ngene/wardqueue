@@ -1,0 +1,324 @@
+# Wardqueue — Validated Forge Manifest Template
+#
+# Ownership rule (AGENTS.md):
+# Root `manifest.yml` is human-owned (scopes and permissions require human sign-off).
+# Copy this file to `./manifest.yml`, replace `REPLACE_WITH_FORGE_APP_UUID` after
+# running `forge register`, and verify with `forge lint`.
+#
+# Runs on Atlassian (RoA):
+# Zero `external.fetch` / zero external egress is declared so Wardqueue retains
+# full "Runs on Atlassian" eligibility.
+
+app:
+  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_APP_UUID
+  runtime:
+    name: nodejs24.x
+  rovo:
+    tag: wardqueue
+    description: "Context-aware approval gate and audit queue for AI coding agents acting in Jira, JSM, and Bitbucket."
+    keywords:
+      - mcp
+      - approval-queue
+      - change-management
+      - risk-scoring
+      - audit-trail
+
+modules:
+  rovo:mcp:
+    - key: wardqueue-mcp
+      name: Wardqueue Approval Gate
+      tools:
+        - request-action
+        - get-request-status
+        - list-my-requests
+        - explain-policy
+
+  action:
+    - key: request-action
+      name: Request Privileged Action
+      function: request-action-fn
+      actionVerb: POST
+      description: "Submit a privileged Jira, JSM, or Bitbucket action for live risk scoring, policy evaluation, and human approval or immediate auto-allowed execution."
+      inputs:
+        actionType:
+          title: Action Type
+          type: string
+          required: true
+          description: "One of: jira.comment, jira.update_fields, jira.transition, jira.assign, bitbucket.merge_pr, bitbucket.trigger_pipeline, jsm.resolve_incident"
+        targetRef:
+          title: Target Reference
+          type: string
+          required: true
+          description: "Jira issue key (e.g. PAY-231) or Bitbucket PR/repo ref (e.g. lumen-pay/api#42)"
+        relatedIssueKey:
+          title: Related Jira Issue Key
+          type: string
+          required: false
+          description: "Linked Jira work item key (e.g. PAY-231) for context scoring and @mention notifications"
+        payload:
+          title: Action Payload
+          type: object
+          required: true
+          description: "JSON object containing the exact parameters for the action"
+        reason:
+          title: Reason
+          type: string
+          required: true
+          description: "Human-readable justification shown to the approver"
+        idempotencyKey:
+          title: Idempotency Key
+          type: string
+          required: true
+          description: "Unique client key ensuring duplicate retries never execute twice"
+        agentId:
+          title: Agent Identifier
+          type: string
+          required: false
+          description: "Stable identifier for the calling agent profile"
+        agentClient:
+          title: Agent Client
+          type: string
+          required: false
+          description: "One of: claude-code, cursor, rovo-dev, rovo-studio, custom"
+        agentDisplayName:
+          title: Agent Display Name
+          type: string
+          required: false
+          description: "Friendly name displayed in the Approval Queue"
+
+    - key: get-request-status
+      name: Get Request Status
+      function: get-request-status-fn
+      actionVerb: GET
+      description: "Poll the current status, decision note, and execution result of a Wardqueue request (e.g. WQ-17)."
+      inputs:
+        requestId:
+          title: Request ID
+          type: string
+          required: true
+          description: "Wardqueue request ID (e.g. WQ-17)"
+
+    - key: list-my-requests
+      name: List My Requests
+      function: list-my-requests-fn
+      actionVerb: GET
+      description: "List recent Wardqueue action requests submitted under the calling user's sponsor account."
+      inputs:
+        status:
+          title: Status Filter
+          type: string
+          required: false
+          description: "Optional status filter: pending, auto_allowed, approved, denied, expired, executed, failed"
+        agentId:
+          title: Agent ID Filter
+          type: string
+          required: false
+          description: "Optional agent profile identifier"
+        limit:
+          title: Limit
+          type: integer
+          required: false
+          description: "Maximum items to return (1-100, default 25)"
+        cursor:
+          title: Cursor
+          type: string
+          required: false
+          description: "Pagination cursor from a previous call"
+
+    - key: explain-policy
+      name: Explain Policy (Dry Run)
+      function: explain-policy-fn
+      actionVerb: GET
+      description: "Side-effect-free dry run showing the projected risk score, signals, and approval outcome before submitting an action."
+      inputs:
+        actionType:
+          title: Action Type
+          type: string
+          required: true
+          description: "Action type to simulate"
+        targetRef:
+          title: Target Reference
+          type: string
+          required: true
+          description: "Target Jira issue key or Bitbucket repo/PR reference"
+        relatedIssueKey:
+          title: Related Jira Issue Key
+          type: string
+          required: false
+          description: "Optional linked Jira work item key"
+        payload:
+          title: Candidate Payload
+          type: object
+          required: false
+          description: "Optional payload parameters to inspect"
+
+    - key: list-pending-approvals
+      name: List Pending Approvals
+      function: list-pending-approvals-fn
+      actionVerb: GET
+      description: "List pending Wardqueue requests waiting for the current approver or across the workspace."
+      inputs:
+        scope:
+          title: Scope
+          type: string
+          required: false
+          description: "Either 'mine' (default) or 'all'"
+        limit:
+          title: Limit
+          type: integer
+          required: false
+          description: "Maximum requests to return (1-50)"
+
+    - key: explain-blocked-request
+      name: Explain Request Risk and Status
+      function: explain-blocked-request-fn
+      actionVerb: GET
+      description: "Explain why a specific Wardqueue request (e.g. WQ-17) was queued, blocked, or denied, with every contributing signal."
+      inputs:
+        requestId:
+          title: Request ID
+          type: string
+          required: true
+          description: "Wardqueue request ID (e.g. WQ-17)"
+
+    - key: rovo-decide-request
+      name: Approve or Deny Request
+      function: rovo-decide-request-fn
+      actionVerb: POST
+      description: "Approve or deny a pending Wardqueue request from Rovo chat. Always call with confirmed=false first to surface the confirmation prompt to the human approver."
+      inputs:
+        requestId:
+          title: Request ID
+          type: string
+          required: true
+          description: "Wardqueue request ID (e.g. WQ-17)"
+        decision:
+          title: Decision
+          type: string
+          required: true
+          description: "Either 'approve' or 'deny'"
+        confirmed:
+          title: Human Confirmed
+          type: boolean
+          required: true
+          description: "Set false on initial call; set true only after the human user explicitly confirms in chat"
+        note:
+          title: Decision Note
+          type: string
+          required: false
+          description: "Optional note recorded in the audit trail"
+
+  rovo:agent:
+    - key: ward-agent
+      name: Ward
+      description: "Wardqueue approval copilot for engineering leads and on-call approvers."
+      prompt: |
+        You are Ward, the human approver assistant for Wardqueue.
+        Help engineering leads review pending AI agent requests, understand risk scores and live signals (open incidents, freeze windows, protected branches, Teamwork Graph ownership), and approve or deny requests safely.
+        Never approve or deny a request without first calling rovo-decide-request with confirmed=false, showing the exact action preview and risk score to the human user, and receiving explicit confirmation.
+      conversationStarters:
+        - "What's waiting for my approval?"
+        - "Why was WQ-17 blocked?"
+        - "Show all high-risk pending agent requests"
+      actions:
+        - list-pending-approvals
+        - explain-blocked-request
+        - rovo-decide-request
+
+  jira:globalPage:
+    - key: approval-queue
+      title: Wardqueue
+      resource: queue-ui-resource
+      resolver:
+        function: ui-resolver-fn
+      viewportSize: xlarge
+
+  jira:issuePanel:
+    - key: issue-requests
+      title: Wardqueue Requests
+      icon: resource:queue-ui-resource;icon.svg
+      resource: queue-ui-resource
+      resolver:
+        function: ui-resolver-fn
+
+  jira:adminPage:
+    - key: wardqueue-admin
+      title: Wardqueue Policies & Setup
+      resource: admin-ui-resource
+      resolver:
+        function: ui-resolver-fn
+
+  jira:workflowValidator:
+    - key: require-clearance
+      name: Require Wardqueue Clearance
+      description: "Blocks workflow transitions that have an unapproved Wardqueue agent transition request."
+      function: jira-validator-fn
+
+  # Note (M0 Spike 4): Enable bitbucket:mergeCheck below when cross-product Bitbucket
+  # installation is connected on the workspace, or deploy in companion Bitbucket context.
+  # bitbucket:mergeCheck:
+  #   - key: wardqueue-merge-check
+  #     name: Wardqueue PR Clearance Check
+  #     description: "Blocks merging agent-submitted PRs until cleared in Wardqueue."
+  #     function: bitbucket-merge-check-fn
+  #     triggers:
+  #       - on-code-pushed
+  #       - on-merge
+
+  scheduledTrigger:
+    - key: expire-requests
+      function: expire-requests-fn
+      interval: fiveMinute
+
+  sql:
+    - key: main
+      engine: mysql
+
+  function:
+    - key: ui-resolver-fn
+      handler: index.uiResolverHandler
+    - key: request-action-fn
+      handler: index.requestActionHandler
+    - key: get-request-status-fn
+      handler: index.getRequestStatusHandler
+    - key: list-my-requests-fn
+      handler: index.listMyRequestsHandler
+    - key: explain-policy-fn
+      handler: index.explainPolicyHandler
+    - key: list-pending-approvals-fn
+      handler: index.listPendingApprovalsHandler
+    - key: explain-blocked-request-fn
+      handler: index.explainBlockedRequestHandler
+    - key: rovo-decide-request-fn
+      handler: index.rovoDecideRequestHandler
+    - key: expire-requests-fn
+      handler: index.expireRequestsTriggerHandler
+    - key: jira-validator-fn
+      handler: index.jiraWorkflowValidatorHandler
+    - key: bitbucket-merge-check-fn
+      handler: index.bitbucketMergeCheckHandler
+
+resources:
+  - key: queue-ui-resource
+    path: static/queue-ui/build
+  - key: admin-ui-resource
+    path: static/admin-ui/build
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - read:graph:team:atlassian
+    - read:graph:user:atlassian
+    - read:graph:issue:jira
+    - read:pullrequest:bitbucket
+    - write:pullrequest:bitbucket
+    - read:repository:bitbucket
+    - write:pipeline:bitbucket
+  content:
+    styles:
+      - 'unsafe-inline'
