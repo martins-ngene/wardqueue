@@ -19,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ path: string[
   const route = (await params).path.join("/");
   const copy =
     route === "support"
-      ? "# Wardqueue support\n\nStart with the [setup guide](/docs/setup) or check your [agent configuration](/docs/agents). For help with a request, include its ID and the error message. Leave out credentials and private issue content.\n\n[Contact support](mailto:support@wardqueue.xyz)"
+      ? "# Wardqueue support\n\nStart with the [setup guide](/docs/setup) or check your [agent configuration](/docs/agents). For help with a request, include its ID and the error message. Leave out credentials and private issue content.\n\n[Contact support](mailto:martinsngene9@gmail.com)"
       : await readFile("content/" + route + ".md", "utf8");
   return (
     <main className="app docs">

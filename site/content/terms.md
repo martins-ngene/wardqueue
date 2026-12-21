@@ -35,4 +35,4 @@ To the maximum extent permitted by applicable law, the Wardqueue authors and con
 
 ## 5. Contact
 
-Questions regarding these Terms may be sent to `support@wardqueue.xyz`.
+Questions regarding these Terms may be sent to `martinsngene9@gmail.com`.

@@ -1,5 +1,7 @@
 "use client";
-const installUrl = process.env.NEXT_PUBLIC_FORGE_INSTALL_URL || "/docs/setup";
+const installUrl =
+  process.env.NEXT_PUBLIC_FORGE_INSTALL_URL ||
+  "https://developer.atlassian.com/console/install/2e15fd22-7706-44ab-bd2b-d423bf307eec?signature=AYABeE5qQ2vwhxYBQSaAzIjOexsAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB337cKxFRax3w2GJflUU3IwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDE1QzpZzlu%2BZiawB7wIBEIA7RdzUyP5APddVj7tOv72VwWyB7c12diJPPQ6X8AuL6S7qZBeN3wR1AME40SmyD0eVbm%2FlDkDyGk3SalkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHVNWBuT7EU2eSCKvT6OVPrAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMOCwMSHsHaBs%2BNFhxAgEQgDuk7I88jrIvCFdGSSzyE6KtEPskQ89G04BFmLqMAMwNi5CD2CnkfDTTp5KO8JqfqYVwkD053CzjHn6JkgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAVggQ%2BA9EvU6OO6MdH3sZ8QAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAw9Gb91Ma7j7eirM%2BwCARCAOwj0DN2LYmtbLjBBJuF%2F0hEOUlcmPtDQXcKu8a148TEXtZren%2F2WzKA6GtI%2FWw7YoqvCLhfrVGoNBP3lAgAAAAAMAAAQAAAAAAAAAAAAAAAAAKr%2B3X%2Fh6f%2FyhUH7gi6U4%2FH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKIojEu8Ltr7AtR1zUhgcAZWFqx6WGnzg6P543Tq144YM3f3TN%2BiZxRGoK5bqUuit0ZaTb%2Bkf3DV7xwpJQd%2F149h%2BU%3D&product=jira";
 import { useState } from "react";
 import { Brand, Icon, RiskCard } from "./ui";
 import { agents, signals } from "./model";
@@ -137,7 +139,7 @@ function Demo() {
 }
 function Install() {
   return (
-    <a className="btn primary" href={installUrl}>
+    <a className="btn primary" href={installUrl} target="_blank" rel="noopener noreferrer">
       Install on Atlassian <Icon name={3} />
     </a>
   );
@@ -162,7 +164,7 @@ export function Landing() {
             </div>
           </details>
         </nav>
-        <a className="btn outline" href={installUrl}>
+        <a className="btn outline" href={installUrl} target="_blank" rel="noopener noreferrer">
           Install on Atlassian <Icon name={1} />
         </a>
       </header>

@@ -35,4 +35,4 @@ To evaluate, route, execute, and audit AI agent requests inside your Atlassian w
 
 ## 4. Contact
 
-For privacy inquiries regarding Wardqueue or `wardqueue.xyz`, contact `support@wardqueue.xyz`.
+For privacy inquiries regarding Wardqueue or `wardqueue.xyz`, contact `martinsngene9@gmail.com`.

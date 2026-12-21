@@ -5,7 +5,7 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./globals.css";
 import "./landing.css";
 export const metadata = {
-  title: "Wardqueue",
+  title: "Wardqueue · Agent approval gate",
   description: "Human approval for coding agents in Jira and Bitbucket.",
   icons: { icon: "/art/Mark.svg" },
 };
