@@ -1,0 +1,692 @@
+.landing {
+  --pad: 4.375vw;
+}
+.landing header,
+footer {
+  padding: 0 var(--pad);
+  height: 75px;
+  border-bottom: 1px solid var(--line);
+}
+.landing header .row,
+footer .row {
+  gap: 30px;
+}
+.landing nav {
+  font-weight: 500;
+}
+details {
+  position: relative;
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details .panel {
+  position: absolute;
+  z-index: 3;
+  top: 32px;
+  white-space: nowrap;
+}
+.landing .btn {
+  min-height: 48px;
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.landing .outline {
+  background: transparent;
+  color: var(--lime);
+  min-height: 44px;
+  padding: 10px 14px;
+}
+.heroBanner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(612px, 47.8125vw);
+  display: flex;
+  align-items: center;
+}
+.intro {
+  margin-left: 6.1%;
+  width: 46%;
+  padding-bottom: 35px;
+  z-index: 1;
+}
+.eyebrow {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.13em;
+  font-weight: 500;
+  color: var(--lime);
+  text-transform: uppercase;
+}
+.intro .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--green);
+  border: 1px solid #3e4f35;
+  border-radius: 6px;
+}
+.landing h1,
+.landing h2 {
+  font-size: 5.1vw;
+  line-height: 0.99;
+  letter-spacing: -0.075em;
+}
+.landing h1 {
+  margin: 20px 0 10px;
+}
+.intro > :is(p, .row, code:last-of-type) {
+  margin-left: 11px;
+}
+.intro p,
+.band > p,
+.band > div:first-child > p,
+.cta p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.intro p {
+  max-width: 27.5em;
+  font-size: clamp(16px, 1.40625vw, 24px);
+}
+.intro code:last-of-type {
+  display: block;
+  font-size: 14px;
+  margin-block: 24px 22px;
+}
+.landing .row {
+  gap: 12px;
+}
+.scene {
+  position: absolute;
+  inset: 0 0 0 46.72%;
+  background: url(/art/visor.png) 0 -2.735vw/119.08% auto no-repeat;
+  z-index: -1;
+}
+.hero {
+  width: 80.5%;
+  margin: 17.74% 0 0 9.82%;
+  opacity: 0.65;
+  border-left: 1px solid #84919a;
+  border-right: 1px solid var(--line);
+  min-height: 33.125vw;
+}
+.hero .inset {
+  padding: 13px;
+  gap: 6px;
+}
+.hero h3 {
+  font-size: clamp(24px, 2.35vw, 42px);
+}
+.tools {
+  background: var(--side);
+  border-block: 1px solid var(--line);
+  min-height: 126px;
+  text-align: center;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  padding: 18px;
+}
+.tools code {
+  color: var(--muted);
+}
+.tools .row {
+  justify-content: center;
+  gap: 6vw;
+}
+.tools b {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+}
+.band {
+  padding: 88px var(--pad);
+}
+.paper {
+  background: #f5f6f0;
+  --text: #0c1016;
+  --line: #c7cfc0;
+  --lime: #425c1f;
+  color: #485447;
+}
+.landing h2 {
+  font-size: clamp(42px, 5vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  margin: 16px 0;
+}
+.band > p {
+  max-width: 672px;
+}
+#how .grid3 {
+  margin-top: 46px;
+  gap: 12px;
+  opacity: 0.65;
+}
+#how article {
+  padding: 24px;
+  border: 1px solid #d8ddd1;
+  border-radius: 12px;
+  background: white;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 236px;
+}
+#how h4 {
+  margin: 24px 0 10px;
+}
+.paper :is(article, .feature) .icon {
+  box-sizing: content-box;
+  padding: 12px;
+  background-size: 20px;
+  background-color: #e8f3ce;
+  border-radius: 8px;
+}
+#demo,
+#safeguards {
+  display: grid;
+  grid-template-columns: minmax(0, 414fr) minmax(0, 690fr);
+  gap: 5vw;
+  align-items: start;
+}
+#demo > div:first-child {
+  opacity: 0.65;
+  padding-top: 30px;
+}
+#demo p + span {
+  display: block;
+  margin-top: 24px;
+}
+.demoBox {
+  padding: 24px;
+  gap: 16px;
+  border-radius: 16px;
+  min-height: 766px;
+}
+.demoBox button {
+  min-height: 44px;
+  padding: 10px 15px;
+}
+.demoBox .inset {
+  padding: 20px;
+  flex: 1;
+}
+.demoBox code {
+  font-size: 14px;
+}
+.terminal {
+  padding: 0;
+  overflow: hidden;
+  background: #080d13;
+  color: #a9b5c5;
+}
+.terminal .between {
+  background: #17202a;
+  padding: 0 16px;
+}
+.terminal b {
+  color: white;
+  font: 14px var(--mono);
+}
+.terminal button {
+  background: none;
+  border: 0;
+  color: #d3fa75;
+}
+.terminal em {
+  color: #d3fa75;
+}
+.terminal pre {
+  padding: 16px;
+  min-height: 178px;
+  font-size: 13px;
+}
+#safeguards {
+  grid-template-columns: minmax(0, 580fr) minmax(0, 524fr);
+}
+.feature {
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.feature h5 {
+  margin-bottom: 5px;
+}
+.paper .feature .icon {
+  padding: 8px;
+}
+.reviewer {
+  position: relative;
+  min-height: 373px;
+  isolation: isolate;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.reviewer:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    url(/art/visor.png) 61% 26.5%/330% auto no-repeat,
+    url(/art/portrait.png) center/cover;
+  opacity: 0.65;
+  z-index: -1;
+}
+.reviewer > span {
+  position: absolute;
+  top: 120%;
+}
+.safe {
+  padding: 10px 16px;
+  text-shadow: 0 1px 4px #0009;
+}
+.safe h3 {
+  font-size: 28px;
+}
+.safe .inset {
+  margin-block: 12px;
+}
+.cta {
+  min-height: 524px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.cta p {
+  max-width: 590px;
+  margin-bottom: 28px;
+}
+.cta .row {
+  justify-content: center;
+}
+footer {
+  height: 89px;
+}
+.light .tools .icon,
+.light aside a:not(.active) .icon {
+  filter: brightness(0.38);
+}
+@media (max-width: 1080px) {
+  .workspace {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  aside {
+    padding-inline: 6px;
+  }
+  .work {
+    padding: 22px 18px;
+  }
+  .scene {
+    background-size: auto 155%;
+    background-position: 35% -25px;
+  }
+  .hero {
+    margin-top: 80px;
+    width: 88%;
+    margin-left: 6%;
+  }
+  .hero .between,
+  .safe .between {
+    gap: 4px;
+  }
+  .riskCard code,
+  .riskCard small {
+    font-size: 12px;
+  }
+  .tools .row {
+    gap: 3vw;
+  }
+  .grid3,
+  .split {
+    gap: 10px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .onboard {
+    padding: 32px 4%;
+  }
+  .onboard h1 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 850px) {
+  .workspace {
+    display: block;
+  }
+  aside {
+    display: flex;
+    overflow: auto;
+    white-space: nowrap;
+    padding: 4px 10px;
+    gap: 6px;
+  }
+  aside code {
+    display: none;
+  }
+  aside a {
+    margin: 0;
+    min-height: 44px;
+  }
+  .landing header {
+    height: auto;
+    min-height: 72px;
+    padding-block: 12px;
+  }
+  .landing nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .onboard,
+  #demo,
+  #safeguards {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .heroBanner {
+    display: block;
+    padding-top: 56px;
+  }
+  .intro {
+    margin: 0 var(--pad);
+    width: auto;
+    padding-bottom: 0;
+  }
+  .intro p {
+    font-size: 18px;
+  }
+  .landing h1 {
+    font-size: 9vw;
+  }
+  .scene {
+    position: relative;
+    margin: 12px 0 0;
+    inset: auto;
+    min-height: 510px;
+    background-position: center -24px;
+    background-size: cover;
+    display: grid;
+    place-items: center;
+  }
+  .hero {
+    margin: 0;
+    width: min(92%, 549px);
+    min-height: 410px;
+  }
+  .tools .row {
+    gap: 18px;
+  }
+  .band {
+    padding-block: 58px;
+  }
+  #how .grid3 {
+    grid-template-columns: 1fr;
+  }
+  #how article {
+    min-height: auto;
+  }
+  #demo > div:first-child {
+    padding: 0;
+    opacity: 1;
+  }
+  .workspaceHead {
+    padding-inline: 16px;
+    gap: 10px;
+  }
+  .workspaceHead > code {
+    display: none;
+  }
+  .onboard {
+    padding: 40px 6%;
+  }
+}
+@media (max-width: 680px) {
+  .workspaceHead > a:last-child {
+    font-size: 0;
+  }
+  .workspaceHead a code {
+    font-size: 10px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .workspaceHead {
+    height: 60px;
+  }
+  .grid3,
+  .split,
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .stats .panel {
+    padding: 9px;
+    font-size: 11px;
+  }
+  .stats code {
+    font-size: 9px;
+    display: block;
+    min-height: 28px;
+  }
+  .stats h3 {
+    font-size: 24px;
+  }
+  .work {
+    padding: 20px 14px 64px;
+  }
+  .work h1 {
+    font-size: 32px;
+  }
+  .work .row {
+    gap: 5px;
+  }
+  button,
+  select,
+  .btn {
+    padding: 8px;
+    min-height: 42px;
+    font-size: 12px;
+  }
+  label :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .event {
+    grid-template-columns: 75px 1fr;
+  }
+  .event > div {
+    grid-column: 1/-1;
+  }
+  .event .btn {
+    grid-column: span 2;
+  }
+  .detail > .stack:first-child {
+    order: 2;
+  }
+  .detail .panel {
+    padding: 12px;
+  }
+  .landing .outline {
+    font-size: 12px;
+    padding: 7px;
+    gap: 3px;
+  }
+  .landing .btn:not(.outline) {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .intro > :is(p, .row, code:last-of-type) {
+    margin-left: 0;
+  }
+  .intro code:last-of-type {
+    font-size: 12px;
+  }
+  .landing h1 {
+    font-size: 9.9vw;
+  }
+  .landing h2 {
+    font-size: 10vw;
+  }
+  .scene {
+    min-height: 420px;
+    background-size: 130% auto;
+  }
+  .hero {
+    min-height: 340px;
+  }
+  .riskCard {
+    padding: 12px;
+    font-size: 12px;
+  }
+  .riskCard h3 {
+    font-size: 23px;
+  }
+  .riskCard code,
+  .riskCard small {
+    font-size: 10px;
+  }
+  .riskCard .inset {
+    padding: 10px;
+  }
+  .routed {
+    padding: 8px;
+  }
+  .tools b {
+    font-size: 15px;
+  }
+  .tools .eyebrow {
+    font-size: 11px;
+  }
+  .demoBox,
+  .demoBox .inset {
+    padding: 12px;
+  }
+  .demoBox button {
+    padding: 6px;
+    font-size: 11px;
+  }
+  .demoBox .row {
+    gap: 4px;
+  }
+  .demoBox {
+    min-height: auto;
+  }
+  .reviewer {
+    min-height: 320px;
+  }
+  .cta {
+    min-height: 400px;
+  }
+  footer {
+    height: auto;
+    padding-block: 30px;
+    flex-direction: column;
+  }
+  .onboard h1 {
+    font-size: 36px;
+  }
+  .access {
+    min-height: 340px;
+    background-size: cover;
+  }
+  .onboard > div.panel:not(.preview) {
+    padding: 16px;
+  }
+}
+.light aside .active .icon {
+  filter: brightness(0.42);
+}
+.light .scene {
+  background-color: #0c1016;
+  mask-image: linear-gradient(to right, transparent, #000 20%);
+}
+.light .hero {
+  opacity: 1;
+}
+@media (max-width: 850px) {
+  .light .scene {
+    mask-image: linear-gradient(transparent, #000 16%);
+  }
+}
+@media (max-width: 680px) {
+  table,
+  tbody,
+  tr {
+    display: block;
+  }
+  thead {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    clip-path: inset(100%);
+  }
+  tr {
+    padding: 12px 14px;
+  }
+  tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  td {
+    border: 0;
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    white-space: normal;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  td:empty {
+    display: none;
+  }
+  td:before {
+    content: attr(data-label);
+    color: var(--muted);
+    font: 11px var(--mono);
+    text-transform: uppercase;
+    flex: none;
+  }
+  td[data-label=""] {
+    float: left;
+    margin-right: 8px;
+  }
+  td[data-label=""] input {
+    height: 18px;
+    width: 18px;
+    margin: 0;
+  }
+  td .btn {
+    min-height: 36px;
+  }
+}
+.docs{padding:36px 6%;overflow-wrap:anywhere;line-height:1.7;font-size:17px}
+.docs article{max-width:80ch;margin:60px auto}
+.docs :is(h1,h2,h3,p,pre,hr){margin-block:1em}
+.docs h2{font-size:28px}
+.docs pre{padding:16px;background:var(--panel)}
+.docs code{font-size:0.9em}
+.docs a:not(.brand){color:var(--lime);text-decoration:underline}
+.docs table{display:block;overflow:auto}

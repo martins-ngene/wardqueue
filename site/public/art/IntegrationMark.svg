@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="IntegrationMark" clip-path="url(#clip0_0_28)">
+<g id="Vector">
+<path d="M12 2V22ZM2 12H22ZM5 5L19 19ZM5 19L19 5ZM8 3L16 21ZM3 16L21 8Z" fill="#D4DDE8"/>
+<path d="M12 2V22M2 12H22M5 5L19 19M5 19L19 5M8 3L16 21M3 16L21 8" stroke-width="2.2" stroke-linecap="round" stroke="#D4DDE8"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_28">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

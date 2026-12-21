@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "@forge/bridge": ["./node_modules/@forge/bridge"],
+      "@atlaskit/tokens": ["./node_modules/@atlaskit/tokens"]
+    }
+  },
+  "include": ["*.tsx", "../shared/*.tsx", "../shared/*.ts"]
+}
