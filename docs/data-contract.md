@@ -1,10 +1,9 @@
-# Wardqueue: Data Contract (v0.9, M0/M1 Draft)
+# Wardqueue: Data Contract (v1.0)
 
-The single source of truth for every resolver (UI ↔ backend) and every Forge action (`rovo:mcp` tools + `ward-agent` Rovo actions).
-**Freeze v1 at the end of M1** after M0 spikes confirm `rovo:mcp` tool naming (`kebab-case` vs `snake_case`), Forge SQL availability, and cross-product Jira/Bitbucket permissions. Any change after freeze must be recorded here *before* code changes.
+Every MCP tool, Rovo action, and call between the screens and the backend, as the app has them today. The types are in `src/types/contract.ts`. Record any change here before changing the code.
 
 ## Conventions
-- **Names:** `camelCase` resolver keys (`@forge/bridge` `invoke(key, payload)`); `kebab-case` action keys in `manifest.yml` (`request-action`, `get-request-status`, `list-my-requests`, `explain-policy`). *Confirm in M0 Spike 1 how `rovo:mcp` surfaces action keys to Claude Code / Cursor (`request-action` vs `request_action`) and update `docs/forge-facts.md`.*
+- **Names:** `camelCase` resolver keys (`@forge/bridge` `invoke(key, payload)`); `kebab-case` action keys in `manifest.yml` (`request-action`, `get-request-status`, `list-my-requests`, `explain-policy`).
 - **Resolver envelope:** `{ ok: true, data: T }` or `{ ok: false, error: { code: ErrorCode, message: string, field?: string } }`.
 - **MCP action error shape (agent-actionable):** `{ ok: false, error: { code: ErrorCode, field?: string, problem: string, example?: unknown } }` — never leak stack traces.
 - **Timestamps & IDs:** ISO-8601 UTC strings (`YYYY-MM-DDTHH:mm:ss.sssZ`). Request IDs follow `WQ-<number>`.
@@ -80,6 +79,7 @@ export interface AgentRequestDTO {
   relatedIssueKey?: string;
   payload: Record<string, unknown>;
   payloadPreview: string; // human-readable summary ("Merge PR #42 -> main")
+  payloadHash?: string; // SHA-256 of the request, checked before it runs
   reason: string;
   status: RequestStatus;
   riskScore: number; // 0..100
@@ -95,6 +95,7 @@ export interface AgentRequestDTO {
   decidedAt?: string;
   executedAt?: string;
   executionResult?: Record<string, unknown>;
+  retryCount?: number;
   idempotencyKey: string;
 }
 
@@ -149,6 +150,9 @@ export interface AuditEventDTO {
   actor: string; // accountId, agentId, or "system"
   at: string;
   details: Record<string, unknown>;
+  snapshotHash?: string;
+  prevEventHash?: string;
+  eventHash?: string;
 }
 ```
 
@@ -160,7 +164,11 @@ export interface AuditEventDTO {
 | `get-request-status` | `{ requestId: string }` | `{ ok: true, id: string, status: RequestStatus, riskScore: number, riskBand: RiskBand, decidedByAccountId?: string, decisionNote?: string, executionResult?: Record<string, unknown>, retryAfterSeconds?: number, expiresAt: string }` | Polled by external MCP client until terminal (`executed`, `denied`, `expired`, `failed`). |
 | `list-my-requests` | `{ status?: RequestStatus, agentId?: string, limit?: number, cursor?: string }` | `{ ok: true, items: AgentRequestDTO[], nextCursor: string \| null }` | Lists recent requests for the calling user/agent sponsor. |
 | `explain-policy` | `{ actionType: ActionType, targetRef: string, relatedIssueKey?: string, payload?: Record<string, unknown> }` | `{ ok: true, dryRun: true, projectedStatus: 'auto_allowed' \| 'pending' \| 'denied', riskScore: number, riskBand: RiskBand, signals: RiskSignalDTO[], matchedPolicyId?: string, requiredApproverStrategy: ApproverStrategy, explanation: string }` | Side-effect-free dry run ("what would happen if I did X?"). |
-| `list-pending-approvals` *(Rovo `ward-agent`, M4)* | `{ scope?: 'mine' \| 'all', limit?: number }` | `{ ok: true, items: AgentRequestDTO[] }` | Powers Ward Rovo chat queries ("What's waiting for my approval?"). |
+| `list-pending-approvals` *(Ward)* | `{ scope?: 'mine' \| 'all', limit?: number }` | `{ ok: true, items: AgentRequestDTO[] }` | Powers Ward Rovo chat queries ("What's waiting for my approval?"). |
+| `explain-blocked-request` *(Ward)* | `{ requestId: string }` | `{ ok: true, id: string, status: RequestStatus, riskScore: number, riskBand: RiskBand, signals: RiskSignalDTO[], matchedPolicyId?: string, decisionNote?: string, summary: string }` | Explains why a request was held or blocked. |
+| `rovo-decide-request` *(Ward)* | `{ requestId: string, decision: 'approve' \| 'deny', confirmed: boolean, note?: string }` | `{ ok: true, requiresConfirmation: boolean, confirmationPrompt?: string, request?: AgentRequestDTO, message: string }` | Asks for confirmation first, and decides only when `confirmed` is true. |
+
+The Bitbucket action types are accepted and scored, but they can't run in this version because no Bitbucket workspace is connected.
 
 ## Resolvers (Custom UI ↔ Backend)
 
@@ -191,4 +199,5 @@ export interface AuditEventDTO {
 | Version | Date | Change | By |
 |---|---|---|---|
 | v0 | Nov 25, 2026 | Skeleton created | Team |
-| v0.9 | Nov 25, 2026 | Populated M0/M1 draft DTOs, MCP/Rovo actions, and S1–S8 resolvers from `PLAN.md` | Martins Ngene |
+| v0.9 | Nov 25, 2026 | Populated M0/M1 draft DTOs, MCP/Rovo actions, and S1–S8 resolvers from the product plan | Martins Ngene |
+| v1.0 | Dec 22, 2026 | Matched to the finished app: added two Ward actions, request and audit fingerprints, and the retry count | Martins Ngene |

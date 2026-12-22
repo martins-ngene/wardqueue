@@ -3,10 +3,10 @@
 Read this file first in every agent session. Then read the docs it points to before writing code.
 
 ## Product in one paragraph
-**Wardqueue**: No AI agent touches production until a human clears the queue. Built on Atlassian Forge for Codegeist 2026 (Apps for Software Teams; bonus: Best app with Atlassian MCP (+ Best Agents)). Full plan: [docs/PLAN.md](docs/PLAN.md).
+**Wardqueue**: No AI agent touches production until a human clears the queue. Built on Atlassian Forge for Codegeist 2026 (Apps for Software Teams; bonus: Best app with Atlassian MCP (+ Best Agents)). How it works: [docs/OVERVIEW.md](docs/OVERVIEW.md).
 
 ## Read before coding
-- [docs/forge-facts.md](docs/forge-facts.md): platform facts and spike results (**mandatory**)
+- [docs/forge-facts.md](docs/forge-facts.md): platform facts and current setup (**mandatory**)
 - [docs/data-contract.md](docs/data-contract.md): resolver and action schemas
 - [docs/data-model.md](docs/data-model.md): entities and status machines
 - [docs/risk-model.md](docs/risk-model.md)
@@ -14,7 +14,7 @@ Read this file first in every agent session. Then read the docs it points to bef
 
 ## Tooling
 - Connect to the **Forge MCP Server**: `https://mcp.atlassian.com/v1/forge/mcp`. Use it for any question about modules, manifest syntax, scopes or APIs. Never guess module names.
-- Commands: `forge lint`, `forge deploy`, `forge install --upgrade`, `forge tunnel` (fill in the test command once the project is created).
+- Commands: `forge lint`, `forge deploy`, `forge install --upgrade`, `forge tunnel`. Tests: `npm run typecheck && npm test`.
 
 ## Folder ownership (lanes)
 Agents change files only in their lane's folder (plus tests). `manifest.yml` and `docs/*` are edited by humans only.

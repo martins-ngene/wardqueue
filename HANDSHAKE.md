@@ -1,5 +1,7 @@
 # HANDSHAKE.md — Backend ↔ Frontend Integration Contract
 
+> **Status:** the screens and website described here are built. This guide explains how they connect to the backend. For what the app does today, see [docs/OVERVIEW.md](docs/OVERVIEW.md).
+
 Written by the Backend Lead (BE) for the Frontend Engineer (FE). This covers what you need to wire the Custom UI apps and the `site/` pages to the backend that is already built and tested.
 
 > **Source of truth:** [`docs/data-contract.md`](docs/data-contract.md) (human-owned) plus the TypeScript types in [`src/types/contract.ts`](src/types/contract.ts). If the doc and the types disagree, raise it in the team channel. Don't patch around it in the UI.
@@ -14,7 +16,7 @@ wardqueue/
 ├── docs/                       # specs (human-owned, read-only for agents)
 ├── TODO.md                     # shared BE + FE checklist (tracked)
 ├── HANDSHAKE.md                # this file (tracked)
-├── manifest.yml                # NOT created yet: humans copy scripts/manifest.template.yml
+├── manifest.yml                # Forge manifest (human-owned)
 ├── package.json, tsconfig*.json, vitest.config.ts   # backend build/test (BE)
 ├── src/                        # BACKEND (BE): Forge functions
 │   ├── index.ts                # Forge handler exports (referenced by manifest)

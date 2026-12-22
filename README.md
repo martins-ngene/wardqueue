@@ -11,8 +11,6 @@ Atlassian Forge app for [Codegeist 2026](https://codegeist2026.devpost.com/).
 | Website | [wardqueue.xyz](https://wardqueue.xyz) |
 | Deadline | Dec 22, 2026, 12:00 PM PT (9:00 PM WAT) |
 
-![architecture](docs/diagrams/wardqueue-1-architecture.png)
-
 ## What it does
 Wardqueue is an approval queue in Jira for actions requested by AI agents. Teams decide what an agent can do alone, and what must wait for a person.
 
@@ -23,24 +21,19 @@ Wardqueue is an approval queue in Jira for actions requested by AI agents. Teams
 
 It also has a Jira issue panel, a policy simulator, an agent directory, and a Ward agent for Rovo.
 
-## Start here
-1. [docs/PLAN.md](docs/PLAN.md): full product and build plan
-2. [docs/milestones.md](docs/milestones.md): original milestone plan, M0–M6
-3. [AGENTS.md](AGENTS.md): rules for coding agents (and humans)
-4. [docs/forge-facts.md](docs/forge-facts.md): platform facts and spike results
-
 ## Docs
 | File | What's in it |
 |---|---|
-| [PLAN.md](docs/PLAN.md) | Everything: problem, features, architecture, roles, delegation, milestones, risks |
-| [milestones.md](docs/milestones.md) | M0–M6 exit criteria |
-| [data-model.md](docs/data-model.md) | Entities, fields, status machines |
-| [data-contract.md](docs/data-contract.md) | Resolver and action schemas |
-| [screens.md](docs/screens.md) | Screen list and UX principles |
-| [design-spec.md](docs/design-spec.md) | Tokens, components, states (Designer) |
-| [risk-model.md](docs/risk-model.md) | Spec |
-| [checklists.md](docs/checklists.md) | Build, security, QA, Devpost checklists |
-| [diagrams/](docs/diagrams) | PNGs + Mermaid sources |
+| [OVERVIEW.md](docs/OVERVIEW.md) | Start here: what the app does, how it works, and its limits |
+| [screens.md](docs/screens.md) | Every screen and where to find it |
+| [risk-model.md](docs/risk-model.md) | Risk score, policies, templates and freeze windows |
+| [data-model.md](docs/data-model.md) | What is stored |
+| [data-contract.md](docs/data-contract.md) | MCP tools, Rovo actions and backend calls |
+| [design-spec.md](docs/design-spec.md) | Design rules and styles |
+| [forge-facts.md](docs/forge-facts.md) | Platform rules and current setup |
+| [milestones.md](docs/milestones.md) | What is done and what is open |
+| [checklists.md](docs/checklists.md) | Build, security, QA and submission checks |
+| [AGENTS.md](AGENTS.md) | Rules for coding agents and people working on the code |
 
 ## Status
 - [x] M0 Setup: the Forge app is registered and running in Jira

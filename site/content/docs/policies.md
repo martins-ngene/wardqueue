@@ -46,3 +46,5 @@ Every request is scored by summing its active context signals, floored at `0` an
 - **Strict:** Blocks merges, pipelines, and transitions during freeze windows; requires owner approval for all PR merges, pipeline triggers, and incident resolutions; requires project lead approval for any score `>= 20`.
 - **Balanced:** Blocks protected-branch merges and production pipeline triggers during freeze windows; requires human clearance for protected merges, production pipelines, `Done`/`Closed` transitions, and incident resolutions; auto-allows low-risk comments and routine updates (`0–29`).
 - **Startup:** Blocks production pipeline triggers during freeze windows; requires owner clearance for protected merges during active P1/P2 incidents; auto-allows non-irreversible routine work scoring `< 50`.
+
+**Not in this version:** no Bitbucket workspace is connected, so Bitbucket merges and pipelines can be scored but not run.

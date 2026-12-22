@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 /**
- * Automated Review Gates (AGENTS.md "Review gates" + PLAN.md §11.5 / §14.2).
+ * Automated Review Gates (AGENTS.md "Review gates" and docs/checklists.md).
  *
  * These are machine checks that back up (never replace) the human review gates.
  * Run with: `npm run review:gates` (exit code 1 on any failure).

@@ -1,48 +1,30 @@
 # Wardqueue: Checklists
 
+A ticked item is in the code and covered by the automated tests or the review gates, or was done during the demo. An open item still needs a check by hand.
 
-### 14.1 Build quality
+## Build quality
+- [x] Backend calls check their input and return clear errors
+- [x] An action can't run twice with the same key
+- [x] Tests for the score, policies and status rules
+- [ ] Final review of the permission scopes
 
-- [ ] All resolvers validate input and return typed errors
-- [ ] No hardcoded demo data in production code
-- [ ] Idempotency on every execution
-- [ ] Unit tests: scoring, policy evaluation, status machine
-- [ ] `forge lint` clean; no unused scopes
+## Security and trust
+- [x] Nothing runs unless it is approved or auto-allowed
+- [x] An agent's own user can't approve its high-risk requests
+- [x] Audit events are only added, never changed
+- [x] No external network access declared
+- [x] Only admins and project admins can change policies or revoke agents
 
-### 14.2 Security & trust
+## QA on a fresh site
+- [ ] Install from the link
+- [ ] Connect Claude Code using only the Setup page
+- [ ] Allow, approve, deny, expire and freeze all work
+- [ ] When two people decide at once, the second sees that it was already decided
+- [ ] Empty, loading and error states on every screen
+- [ ] Light and dark themes
+- [ ] Ward answers in Rovo Chat
 
-- [ ] Agents can never execute without `approved` or `auto_allowed`
-- [ ] Approver cannot be the same person as the agent's sponsor for HIGH requests (separation of duties)
-- [ ] Audit events are append-only (no update or delete paths)
-- [ ] App stays "Runs on Atlassian" eligible (no undeclared egress)
-- [ ] Permission checks: only allowed users can approve, change policies or revoke agents
-
-### 14.3 QA (run on a fresh site)
-
-- [ ] Install from the link with no errors
-- [ ] Connect Claude Code using only the Setup page instructions
-- [ ] Auto-allow, approve, deny, expire and freeze-blocked paths all work
-- [ ] Two approvers act at once → second sees "already decided"
-- [ ] Every screen's empty, loading and error states checked
-- [ ] Works in light and dark Jira themes
-
-### 14.4 Demo readiness
-
-- [ ] Seed script runs cleanly on the demo site
-- [ ] Demo accounts: developer (agent sponsor), team lead (approver), admin
-- [ ] Browser zoom and window size set for recording; notifications off
-
-### 14.5 Devpost submission
-
-- [ ] Title: Wardqueue
-- [ ] Tagline
-- [ ] Category: Apps for Software Teams
-- [ ] Bonus prizes: Best app with Atlassian MCP (+ Best Agents)
-- [ ] Installation link + step-by-step instructions + test accounts if needed
-- [ ] Explanation of how it meets the Forge requirement (modules, products used)
-- [ ] YouTube link (public, under 5 min)
-- [ ] Screenshots (DS)
-- [ ] Built with: Forge, Rovo, rovo:mcp, Teamwork Graph, Jira, Bitbucket, JSM
-
----
-
+## Devpost
+- [x] Demo video made
+- [ ] Video uploaded to YouTube
+- [ ] Project submitted

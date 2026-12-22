@@ -71,3 +71,5 @@ Add the Wardqueue MCP server entry to your Rovo Dev configuration:
 | `get-request-status` | Poll a queued request (`WQ-<n>`) every `retryAfterSeconds` (default `60s`) until `executed`, `denied`, `expired`, or `failed`. |
 | `list-my-requests` | List recent requests submitted under your Atlassian sponsor account. |
 | `explain-policy` | Dry-run any action and payload without side effects to inspect the projected risk score, contributing signals, and required approver strategy. |
+
+**Not in this version:** no Bitbucket workspace is connected, so Bitbucket merges and pipelines can be scored but not run.

@@ -185,7 +185,7 @@ export async function fetchTeamOwnershipAsUser(params: {
       isSponsorMember,
     };
   } catch {
-    // Graceful fallback per docs/PLAN.md Section 16 (falls back to Jira project lead + component lead)
+    // Graceful fallback (falls back to Jira project lead + component lead)
     return { known: false };
   }
 }

@@ -190,7 +190,7 @@ describe('risk scoring engine, band boundaries, freeze windows, and policy evalu
     expect(scoreToRiskBand(70)).toBe('high');
     expect(scoreToRiskBand(100)).toBe('high');
 
-    // Hero flow from docs/PLAN.md Section 7:
+    // Example from docs/risk-model.md:
     // PR #42 -> main (+25), open incident INC-88 P1 (+30), PAY-231 High priority (+10), 900-line diff (+13) = 78 (HIGH)
     const hero = scoreRequest(
       emptyContext({

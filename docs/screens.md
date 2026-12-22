@@ -1,27 +1,19 @@
-# Wardqueue: Screens & UX
+# Wardqueue: Screens
 
-![screens](diagrams/wardqueue-4-screens.png)
+The screens live in `static/` and use live data from the backend.
 
+| Screen | Where to find it | What it shows |
+|---|---|---|
+| S1 Approval queue | Jira, **Apps**, **Wardqueue** | Tabs for **Needs my approval**, **All pending**, **History** and **All requests**, with filters and bulk approval |
+| S2 Request detail | Open any request | What will happen, the reason, the risk score with its signals, the audit trail, and Approve or Deny with a note |
+| S3 Wardqueue Requests | Panel on a Jira work item | The requests for that work item |
+| S4 Policies | Jira admin, **Wardqueue Policies & Setup** | Rules, a rule builder, three templates and **Test a request** |
+| S5 Freeze windows | Same admin page | A calendar and list, with one-time and weekly windows |
+| S6 Audit log | Jira, **Apps**, **Wardqueue** | Every event, with filters and CSV export |
+| S7 Agent directory | Jira, **Apps**, **Wardqueue** | Each agent's approval rate and requests, with revoke and restore |
+| S8 Setup & connect | Same admin page as S4 | The MCP address, settings for three agents, connection health and **Send test request** |
+| Rovo | Rovo Chat, **Ward** | What is waiting, why a request was held, and approve or deny after a confirmation |
 
+Bulk approval skips high-risk requests, which have to be opened one by one.
 
-| Screen | Module | Key elements | Priority |
-|---|---|---|---|
-| S1 Approval Queue | jira:globalPage | Tabs: Needs my approval, All pending, History. Columns: ID, agent, action, target, risk badge, age/SLA, approver. Bulk approve for low risk | Must |
-| S2 Request Detail drawer | in S1 / S3 | Risk score gauge, signal breakdown bars with evidence links, payload preview (diff / "will transition PAY-231 → Done"), Approve / Deny + note | Must |
-| S3 Issue Panel | jira:issuePanel | Compact list of requests for this work item, status chips, inline approve | Must |
-| S4 Policies | jira:adminPage | Rules table, add-rule form, templates, "Test a request" simulator | Must |
-| S5 Freeze Windows | jira:adminPage | List + simple calendar, recurring rule builder | Must |
-| S6 Audit Log | jira:globalPage tab | Timeline, filters, CSV export | Must |
-| S7 Agent Directory | jira:globalPage tab | Agent cards: client, sponsor, approval rate, last seen, revoke | Should |
-| S8 Setup & Connect | jira:adminPage | MCP URL copy, per-client config snippets, "Send test request" button | Must |
-
-**Design principles:**
-
-- Match the Atlassian Design System (tokens, typography, spacing) so the app looks native.
-- Risk colours: green 0–29, yellow 30–69, red 70–100, grey for blocked. Always pair a colour with a text label for accessibility.
-- Every pending request answers three questions at a glance: **What** will happen, **why** it's risky, **who** asked.
-- Empty states teach. For example, an empty queue says: "No agents have asked for anything yet. Connect one in Setup."
-- Design loading, error, expired and "already decided by someone else" states for every screen.
-
----
-
+See [design-spec.md](design-spec.md) for the design rules.

@@ -1,30 +1,43 @@
 # Wardqueue: Data Model
 
-![data model](diagrams/wardqueue-3-data-model.png)
+```mermaid
+erDiagram
+  AGENT ||--o{ REQUEST : submits
+  REQUEST ||--o{ SIGNAL : "is scored by"
+  REQUEST ||--|| SNAPSHOT : "is copied to"
+  REQUEST ||--o{ AUDIT_EVENT : logs
+  POLICY |o--o{ REQUEST : "applies to"
+```
 
-
-
-| Entity | Purpose | Key fields |
+| Record | What it is | Main fields |
 |---|---|---|
-| AgentProfile | One record per connected agent | agent_id, client, sponsor_account_id, approval_rate |
-| AgentRequest | One record per action request | id (WQ-n), action_type, target_ref, payload, status, risk_score, risk_band, idempotency_key |
-| RiskSignal | Why a request scored what it did | signal, weight, observed_value, contribution, evidence_url |
-| Policy | Admin-defined rules | scope, action_type, conditions, effect, approver_strategy |
-| FreezeWindow | Times when risky actions are blocked | scope, starts_at, ends_at, reason |
-| AuditEvent | Append-only history | request_id, event_type, actor, at, details |
+| Agent | One connected agent | name, client, the user it acts for, number of requests, approval rate, revoked, last seen |
+| Request | One action an agent asked for, numbered `WQ-1`, `WQ-2` and so on | action, target, content, reason, status, score, risk, approver, decision, result, expiry |
+| Signal | One reason behind the score | signal, points, what was found, link |
+| Snapshot | A copy of the request as submitted | content, SHA-256 fingerprint |
+| Policy | A rule set by an admin | scope, action, conditions, effect, approver |
+| Freeze window | A time when risky changes are held or blocked | scope, start, end, weekly repeat, reason |
+| Audit event | One step in a request's history | event, who, when, details, its own fingerprint and the previous one |
 
-**Request status machine:**
+## Request status
 
+```mermaid
+stateDiagram-v2
+  [*] --> pending: needs approval
+  [*] --> auto_allowed: allowed by score or policy
+  [*] --> denied: blocked by a policy or freeze
+  pending --> approved: a person approves
+  pending --> denied: a person denies
+  pending --> expired: no decision within 4 hours
+  approved --> executed
+  approved --> failed
+  auto_allowed --> executed
+  auto_allowed --> failed
+  failed --> executed: one retry
 ```
- pending --approve--> approved --execute--> executed
-    |                     \--fail--> failed (retry allowed once)
-    |--deny--> denied
-    |--timeout--> expired
- (score < 30 or policy allow) --> auto_allowed --execute--> executed
- (policy deny) --> denied (blocked)
-```
 
-**Storage choice:** Forge SQL for requests, signals and audit, because you need relational queries and filters. Use Forge KVS for settings. Confirm Forge SQL's current availability and limits in the M0 spike. If it is a blocker, use Custom Entities in KVS with indexes on status, approver and created_at.
+## Storage
 
----
+Everything is stored in Forge KVS. Updates check that nobody else changed the record first, so when two people decide at the same time, only the first decision counts.
 
+The database tables in `src/storage/sqlSchema.ts` are ready for a later move to Forge SQL. They aren't used yet.
