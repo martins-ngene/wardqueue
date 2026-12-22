@@ -366,5 +366,25 @@ describe('end-to-end MCP tools, Ward Rovo actions, and S1-S8 Custom UI resolvers
       );
       expect(setupRes.data.snippets.claudeCode).toContain('claude mcp add');
     }
+
+    // Forge resolver context carries no appId, so it must come from the Forge runtime
+    const runtimeHolder = globalThis as { __forge_runtime__?: unknown };
+    const previousRuntime = runtimeHolder.__forge_runtime__;
+    runtimeHolder.__forge_runtime__ = {
+      appContext: {
+        appId: '66666666-7777-4888-9999-000000000000',
+        environmentId: '11111111-2222-4333-8444-555555555555',
+        installationId: '22222222-3333-4444-8555-666666666666',
+      },
+      lambdaContext: {},
+    };
+    try {
+      const liveRes = await resolvers.getSetupConfig({}, { accountId: 'acct-admin' });
+      expect(liveRes.ok && liveRes.data.mcpEndpointUrl).toBe(
+        'https://mcp.atlassian.com/forge/66666666-7777-4888-9999-000000000000'
+      );
+    } finally {
+      runtimeHolder.__forge_runtime__ = previousRuntime;
+    }
   });
 });

@@ -1,3 +1,4 @@
+import { getAppContext } from '@forge/api';
 import { AuditService, SnapshotService } from '../audit';
 import { ContextCollector } from '../context';
 import { ExecutionEngine } from '../execution';
@@ -57,10 +58,22 @@ export function extractCallerAccountId(
   return accountId.trim();
 }
 
+/** App ID of the running Forge app, or undefined outside the Forge runtime (e.g. tests). */
+function readRuntimeAppId(): string | undefined {
+  try {
+    return getAppContext().appAri.appId;
+  } catch {
+    return undefined;
+  }
+}
+
 export function extractAppIdFromContext(
   forgeContext?: ForgeInvocationContext
 ): string {
-  const raw = forgeContext?.appId ?? process.env.FORGE_APP_ID ?? '';
+  const raw = forgeContext?.appId ??
+    readRuntimeAppId() ??
+    process.env.FORGE_APP_ID ??
+    '';
   const ariMatch = /app\/([0-9a-fA-F-]{8,64})$/.exec(raw);
   if (ariMatch?.[1]) {
     return ariMatch[1];
